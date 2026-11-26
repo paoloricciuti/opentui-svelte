@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+	"opentui": {
+		"repository": "anomalyco/opentui",
+		"branch": "main"
+	}
+  }
+}
