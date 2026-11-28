@@ -4,6 +4,11 @@
 	"description": "Svelte custom renderer for OpenTUI: build terminal user interfaces with Svelte 5",
 	"type": "module",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/paoloricciuti/opentui-svelte.git"
+	},
+	"packageManager": "pnpm@12.9.1",
 	"keywords": [
 		"svelte",
 		"opentui",
@@ -59,6 +64,7 @@
 		"check": "svelte-check --tsconfig tsconfig.json",
 		"build:types": "rm -rf types && tsc -p tsconfig.build.json && cp src/*.svelte.d.ts types/",
 		"prepack": "pnpm build:types",
+		"changeset": "changeset",
 		"example": "bun examples/basic/index.js",
 		"example:node": "node --experimental-ffi --import ./src/plugin/register.js examples/basic/index.js",
 		"example:github": "bun examples/github/index.js",
@@ -72,6 +78,8 @@
 		"svelte": "^5.59.0"
 	},
 	"devDependencies": {
+		"@changesets/changelog-github": "^1.0.1",
+		"@changesets/cli": "^3.0.3",
 		"@types/bun": "^1.3.0",
 		"svelte": "^5.59.1",
 		"svelte-check": "^4.7.8",
