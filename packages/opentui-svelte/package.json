@@ -1,6 +1,6 @@
 {
 	"name": "opentui-svelte",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"description": "Svelte custom renderer for OpenTUI: build terminal user interfaces with Svelte 5",
 	"type": "module",
 	"license": "MIT",
