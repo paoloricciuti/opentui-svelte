@@ -12,5 +12,6 @@
 		"skipLibCheck": true,
 		"allowArbitraryExtensions": true
 	},
-	"include": ["src/**/*.js", "src/**/*.d.ts", "tests/**/*.js", "examples/**/*.js"]
+	"include": ["**/*.js"],
+	"exclude": ["node_modules"]
 }

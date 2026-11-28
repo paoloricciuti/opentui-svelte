@@ -30,10 +30,10 @@
 
 	/**
 	 * `tab-select` only handles the keyboard, so select the clicked tab ourselves
-	 * @param {import('@opentui/core').MouseEvent} event
+	 * @param {import('opentui-svelte/core').MouseEvent} event
 	 */
 	function select_clicked_tab(event) {
-		const tab_select = /** @type {import('@opentui/core').TabSelectRenderable} */ (event.target);
+		const tab_select = /** @type {import('opentui-svelte/core').TabSelectRenderable} */ (event.target);
 		tab_select.setSelectedIndex(Math.floor((event.x - tab_select.x) / TAB_WIDTH));
 	}
 </script>

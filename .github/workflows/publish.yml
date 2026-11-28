@@ -97,7 +97,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # `prepack` runs `build:types`, so the tarball includes the generated declarations
+      # `prepack` runs each package's `build`, so the tarball includes the generated declarations
       - name: Pack packages
         id: pack
         uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2

@@ -36,11 +36,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # build first so the examples are checked against the generated declarations, like consumers see them
+      - name: Build packages
+        run: pnpm build
+
       - name: svelte-check
         run: pnpm check
-
-      - name: Build types
-        run: pnpm build:types
 
   test:
     name: Test

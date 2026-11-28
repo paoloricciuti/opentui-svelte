@@ -1,88 +1,20 @@
 {
-	"name": "opentui-svelte",
-	"version": "0.0.1",
-	"description": "Svelte custom renderer for OpenTUI: build terminal user interfaces with Svelte 5",
+	"name": "opentui-svelte-monorepo",
+	"private": true,
 	"type": "module",
-	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/paoloricciuti/opentui-svelte.git"
-	},
 	"packageManager": "pnpm@12.9.1",
-	"keywords": [
-		"svelte",
-		"opentui",
-		"tui",
-		"terminal",
-		"cli",
-		"custom-renderer"
-	],
-	"files": [
-		"src",
-		"types",
-		"elements.d.ts"
-	],
-	"types": "./types/index.d.ts",
-	"exports": {
-		".": {
-			"types": "./types/index.d.ts",
-			"default": "./src/index.js"
-		},
-		"./core": {
-			"types": "./types/core.d.ts",
-			"default": "./src/core.js"
-		},
-		"./elements": {
-			"types": "./elements.d.ts"
-		},
-		"./renderer": {
-			"types": "./types/renderer.d.ts",
-			"default": "./src/renderer.js"
-		},
-		"./bun-plugin": {
-			"types": "./types/plugin/bun-plugin.d.ts",
-			"default": "./src/plugin/bun-plugin.js"
-		},
-		"./preload": {
-			"default": "./src/plugin/preload.js"
-		},
-		"./node-hooks": {
-			"types": "./types/plugin/node-hooks.d.ts",
-			"default": "./src/plugin/node-hooks.js"
-		},
-		"./register": {
-			"default": "./src/plugin/register.js"
-		},
-		"./compile": {
-			"types": "./types/plugin/compile.d.ts",
-			"default": "./src/plugin/compile.js"
-		},
-		"./package.json": "./package.json"
-	},
 	"scripts": {
-		"test": "bun test",
-		"check": "svelte-check --tsconfig tsconfig.json",
-		"build:types": "rm -rf types && tsc -p tsconfig.build.json && cp src/*.svelte.d.ts types/",
-		"prepack": "pnpm build:types",
+		"build": "pnpm --filter \"./packages/*\" build",
+		"check": "pnpm -r check",
+		"test": "pnpm -r test",
 		"changeset": "changeset",
-		"example": "bun examples/basic/index.js",
-		"example:node": "node --experimental-ffi --import ./src/plugin/register.js examples/basic/index.js",
-		"example:github": "bun examples/github/index.js",
-		"example:quine": "bun examples/quine/index.js"
-	},
-	"dependencies": {
-		"@opentui/core": "^0.9.9",
-		"@sveltejs/load-config": "^0.2.3"
-	},
-	"peerDependencies": {
-		"svelte": "^5.59.0"
+		"example": "pnpm --filter opentui-svelte-examples basic",
+		"example:node": "pnpm --filter opentui-svelte-examples basic:node",
+		"example:github": "pnpm --filter opentui-svelte-examples github",
+		"example:quine": "pnpm --filter opentui-svelte-examples quine"
 	},
 	"devDependencies": {
 		"@changesets/changelog-github": "^1.0.1",
-		"@changesets/cli": "^3.0.3",
-		"@types/bun": "^1.3.0",
-		"svelte": "^5.59.1",
-		"svelte-check": "^4.7.8",
-		"typescript": "^5.9.0"
+		"@changesets/cli": "^3.0.3"
 	}
 }
