@@ -341,10 +341,12 @@ These are compile errors for any custom renderer: `bind:` on elements, transitio
 
 - [`examples/basic`](examples/basic): tabs, inputs, lists, timers and styled text
 - [`examples/github`](examples/github): a GitHub repository explorer. Type `owner/repo` (or a GitHub URL), browse the file tree and read files with syntax highlighting, and READMEs rendered as markdown, or switch to the issues and pull requests tabs to read the open ones with their comments. It works with the keyboard and the mouse (click, hover and wheel). It uses [`await` in components](https://svelte.dev/docs/svelte/await-expressions) and `<svelte:boundary>` for loading and error states, a `.svelte.js` class with `SvelteSet` for the expandable file tree, context, `<Portal>` and attachments. Set `GITHUB_TOKEN` to raise GitHub's rate limit (60 requests an hour without it: opening a repository takes 4, each of the issues and pull requests tabs 1 more, and reading an issue or a pull request with comments 1 more)
+- [`examples/quine`](examples/quine): a single component with small numbered demos on the left (styled text and `<ascii-font>`, `$state`/`$derived`/`$effect` with mouse events, `<input>` with `{#each}`, `await` with `<svelte:boundary>` and `$effect.pending()`, and `<select>`), and its own source on the right, read with [`await` in its markup](https://svelte.dev/docs/svelte/await-expressions) and shown in a scrollable `<code>` with line numbers, so each demo can be matched with the code that renders it. Tab moves the focus between the input, the select and the source
 
 ```bash
 bun examples/basic/index.js
 bun examples/github/index.js sveltejs/svelte
+bun examples/quine/index.js
 # or, with Node 26.4+
 node --experimental-ffi --import ./src/plugin/register.js examples/basic/index.js
 ```

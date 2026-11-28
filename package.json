@@ -61,7 +61,8 @@
 		"prepack": "pnpm build:types",
 		"example": "bun examples/basic/index.js",
 		"example:node": "node --experimental-ffi --import ./src/plugin/register.js examples/basic/index.js",
-		"example:github": "bun examples/github/index.js"
+		"example:github": "bun examples/github/index.js",
+		"example:quine": "bun examples/quine/index.js"
 	},
 	"dependencies": {
 		"@opentui/core": "^0.9.9",
