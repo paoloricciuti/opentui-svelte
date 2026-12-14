@@ -9,6 +9,7 @@ import renderer from './renderer.js';
 import { create_root } from './nodes.js';
 import { RENDERER_CONTEXT_KEY } from './context.js';
 import { check_target, report_unmount_error } from './lifecycle.js';
+import { register_renderer } from './terminal.svelte.js';
 
 /**
  * `props` is required if the component has required props (like with Svelte's `mount`)
@@ -72,6 +73,7 @@ function mount_component(cli_renderer, Component, options, owned) {
 	}
 
 	engine.attach(cli_renderer);
+	register_renderer(cli_renderer);
 
 	var context = new Map(options.context);
 	context.set(RENDERER_CONTEXT_KEY, cli_renderer);
@@ -195,6 +197,7 @@ export {
 	createTimeline,
 	TerminalDimensions
 } from './helpers.svelte.js';
+export { terminal } from './terminal.svelte.js';
 export {
 	extend,
 	getComponentCatalogue,

@@ -1,9 +1,6 @@
 <script>
-	import {
-		onKeyPress,
-		getRenderer,
-		TerminalDimensions,
-	} from 'opentui-svelte';
+	import { onKeyPress, getRenderer } from 'opentui-svelte';
+	import { terminal } from 'opentui-svelte/terminal';
 	import Todos from './Todos.svelte';
 	import Counter from './Counter.svelte';
 	import Palette from './Palette.svelte';
@@ -11,7 +8,6 @@
 	let { title } = $props();
 
 	const renderer = getRenderer();
-	const terminal = new TerminalDimensions();
 
 	const tabs = [
 		{ name: 'Todos', description: 'Inputs and lists' },
