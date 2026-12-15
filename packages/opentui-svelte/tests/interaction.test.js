@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test';
 import { BoxRenderable } from 'opentui-svelte/core';
-import { flushSync } from 'svelte';
+import { flushSync, tick } from 'svelte';
 import { extend, testRender } from 'opentui-svelte';
+import Dimensions from './fixtures/Dimensions.svelte';
 import Input from './fixtures/Input.svelte';
 import Mouse from './fixtures/Mouse.svelte';
 import Keyboard from './fixtures/Keyboard.svelte';
@@ -117,6 +118,47 @@ describe('renderer, events and reactive values', () => {
 		resize(50, 12);
 		flushSync();
 		expect((await frame())[0]).toBe('keys: a,b size: 50x12');
+	});
+
+	test('TerminalDimensions shares one resize listener per renderer while in use', async () => {
+		const { component, renderer, resize } = await render(Dimensions, { height: 20 });
+		const listeners = () => renderer.listenerCount('resize') - component.baseline;
+		expect(listeners()).toBe(0);
+
+		component.show(15);
+		await tick();
+		expect(listeners()).toBe(1);
+		resize(50, 22);
+		await tick();
+		expect(await frame()).toEqual(Array(15).fill('50x22'));
+
+		component.show(1);
+		await tick();
+		expect(listeners()).toBe(1);
+
+		const other = await testRender(Dimensions, { width: 30, height: 10 });
+		try {
+			other.component.show(1);
+			await tick();
+			expect(other.renderer.listenerCount('resize')).toBe(other.component.baseline + 1);
+
+			component.show(0);
+			await tick();
+			expect(listeners()).toBe(0);
+			other.resize(35, 12);
+			await tick();
+			await other.renderOnce();
+			expect(other.captureCharFrame().trim()).toBe('35x12');
+		} finally {
+			other.renderer.destroy();
+		}
+
+		component.show(1);
+		await tick();
+		expect(listeners()).toBe(1);
+		resize(60, 24);
+		await tick();
+		expect(await frame()).toEqual(['60x24']);
 	});
 });
 
