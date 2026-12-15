@@ -10,6 +10,8 @@ import Select from './fixtures/Select.svelte';
 import Invalid from './fixtures/Invalid.svelte';
 import Extended from './fixtures/Extended.svelte';
 import FocusEvents from './fixtures/FocusEvents.svelte';
+import Terminal from './fixtures/Terminal.svelte';
+import { terminal } from 'opentui-svelte/terminal';
 
 /** @type {Awaited<ReturnType<typeof testRender>> | null} */
 let setup = null;
@@ -118,6 +120,37 @@ describe('renderer, events and reactive values', () => {
 		resize(50, 12);
 		flushSync();
 		expect((await frame())[0]).toBe('keys: a,b size: 50x12');
+	});
+
+	test('the shared terminal uses a single resize listener', async () => {
+		const { renderer, resize } = await render(Terminal);
+		expect(await frame()).toEqual(['parent: 40x10', 'child: 40x10']);
+		expect(renderer.listenerCount('resize')).toBe(1);
+
+		resize(50, 12);
+		flushSync();
+		expect(await frame()).toEqual(['parent: 50x12', 'child: 50x12']);
+		expect(renderer.listenerCount('resize')).toBe(1);
+	});
+
+	test('the shared terminal follows the last rendered renderer', async () => {
+		const first = await testRender(Terminal, { width: 30, height: 5 });
+		expect(terminal.width).toBe(30);
+		expect(terminal.height).toBe(5);
+
+		const second = await testRender(Terminal, { width: 60, height: 8 });
+		expect(terminal.width).toBe(60);
+		expect(terminal.height).toBe(8);
+		expect(first.renderer.listenerCount('resize')).toBe(0);
+		expect(second.renderer.listenerCount('resize')).toBe(1);
+
+		// destroying an older renderer doesn't affect it
+		first.renderer.destroy();
+		expect(terminal.width).toBe(60);
+
+		second.renderer.destroy();
+		expect(terminal.width).toBe(process.stdout.columns ?? 0);
+		expect(terminal.height).toBe(process.stdout.rows ?? 0);
 	});
 
 	test('TerminalDimensions shares one resize listener per renderer while in use', async () => {

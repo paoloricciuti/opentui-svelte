@@ -300,14 +300,14 @@ Like `getContext` and `onMount`, these must be called during component initialis
 
 Like `@opentui/solid`'s, `render()` and `testRender()` attach OpenTUI's global animation engine (which drives timelines created with `createTimeline` from `@opentui/core`) to their renderer. With several renderers in one process, it follows the last one rendered. The `createTimeline` above uses the renderer's own engine instead, so it isn't affected.
 
-`TerminalDimensions` is a class with reactive `width` and `height` properties, like `MediaQuery` from `svelte/reactivity`. It only listens to resizes while it's read in an effect or the template. Create it during component initialisation, or pass it a renderer: `new TerminalDimensions(renderer)`.
+`terminal`, from `opentui-svelte/terminal` (also exported from `opentui-svelte`), has reactive `width` and `height` properties. It's one instance shared by the whole app, like `innerWidth` from `svelte/reactivity/window`. Import it wherever you need it: in components, `.svelte.js` modules or event handlers. It only listens to resizes while it's read in an effect or the template, and there's never more than one listener. It assumes a single renderer per process and follows the one of the last `render()` or `testRender()` call (like the global animation engine). Once that renderer is destroyed, it falls back to the size of `process.stdout`.
 
 ```svelte
 <script>
-	import { TerminalDimensions, onKeyPress, getRenderer } from 'opentui-svelte';
+	import { onKeyPress, getRenderer } from 'opentui-svelte';
+	import { terminal } from 'opentui-svelte/terminal';
 
 	const renderer = getRenderer();
-	const terminal = new TerminalDimensions();
 
 	onKeyPress((key) => {
 		if (key.name === 'q') renderer.destroy();
@@ -316,6 +316,8 @@ Like `@opentui/solid`'s, `render()` and `testRender()` attach OpenTUI's global a
 
 <text>{terminal.width}×{terminal.height}</text>
 ```
+
+If several renderers are alive at the same time, `new TerminalDimensions(renderer)` gives you the dimensions of one specific renderer. Without an argument, it uses the component's renderer, so you have to create it during component initialisation.
 
 ### `<Portal>`
 

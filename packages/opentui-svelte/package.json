@@ -32,6 +32,10 @@
 			"types": "./types/core.d.ts",
 			"default": "./src/core.js"
 		},
+		"./terminal": {
+			"types": "./types/terminal.d.ts",
+			"default": "./src/terminal.js"
+		},
 		"./elements": {
 			"types": "./elements.d.ts"
 		},

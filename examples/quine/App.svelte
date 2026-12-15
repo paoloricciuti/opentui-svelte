@@ -2,11 +2,11 @@
 	import { readFile } from 'node:fs/promises';
 	import { basename } from 'node:path';
 	import { fileURLToPath } from 'node:url';
-	import { getRenderer, onKeyPress, TerminalDimensions } from 'opentui-svelte';
+	import { getRenderer, onKeyPress } from 'opentui-svelte';
 	import { RGBA, SyntaxStyle } from 'opentui-svelte/core';
+	import { terminal } from 'opentui-svelte/terminal';
 
 	const renderer = getRenderer();
-	const terminal = new TerminalDimensions();
 
 	// this component's own file, shown on the right
 	const path = fileURLToPath(import.meta.url);

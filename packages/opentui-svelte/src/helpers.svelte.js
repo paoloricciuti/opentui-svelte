@@ -125,7 +125,9 @@ export function createTimeline(options = {}) {
 const resize_subscribers = new WeakMap();
 
 /**
- * The dimensions of the terminal, as reactive `width` and `height` properties.
+ * The dimensions of a specific renderer, as reactive `width` and `height` properties. In most apps, the
+ * shared `terminal` instance from `opentui-svelte/terminal` is simpler; use this class when several
+ * renderers are alive at once.
  *
  * ```svelte
  * <script>

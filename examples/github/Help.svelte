@@ -1,11 +1,9 @@
 <script>
-	import { TerminalDimensions } from 'opentui-svelte';
+	import { terminal } from 'opentui-svelte/terminal';
 	import { theme } from './theme.js';
 
 	/** @type {{ onclose: () => void }} */
 	let { onclose } = $props();
-
-	const terminal = new TerminalDimensions();
 
 	const sections = [
 		{
