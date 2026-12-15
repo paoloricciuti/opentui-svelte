@@ -121,6 +121,9 @@ export function createTimeline(options = {}) {
 	return timeline;
 }
 
+/** @type {WeakMap<CliRenderer, () => void>} */
+const resize_subscribers = new WeakMap();
+
 /**
  * The dimensions of a specific renderer, as reactive `width` and `height` properties. In most apps, the
  * shared `terminal` instance from `opentui-svelte/terminal` is simpler; use this class when several
@@ -146,13 +149,19 @@ export class TerminalDimensions {
 	 * @param {CliRenderer} [renderer] defaults to the renderer of the current component
 	 */
 	constructor(renderer = getRenderer()) {
+		var subscribe = resize_subscribers.get(renderer);
+		if (!subscribe) {
+			subscribe = createSubscriber((update) => {
+				renderer.on('resize', update);
+				return () => {
+					renderer.off('resize', update);
+				};
+			});
+			resize_subscribers.set(renderer, subscribe);
+		}
+
 		this.#renderer = renderer;
-		this.#subscribe = createSubscriber((update) => {
-			renderer.on('resize', update);
-			return () => {
-				renderer.off('resize', update);
-			};
-		});
+		this.#subscribe = subscribe;
 	}
 
 	get width() {
